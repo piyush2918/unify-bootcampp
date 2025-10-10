@@ -1,120 +1,165 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing: border-box;
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+/* ---------- BASE ---------- */
 body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background-color: #f9f9f9;
-    padding: 0 1rem;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f9f9f9;
+  padding: 0 1rem;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #222;
-    color: white;
-    padding: 1rem;
-    flex-wrap: wrap;
+/* ---------- UTILITIES ---------- */
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.p-1 { padding: 1rem; }
+.p-2 { padding: 2rem; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn--primary {
+  background: #007bff;
+  color: #fff;
+  border: none;
+}
+.btn--primary:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
 }
 
-header h1 {
+/* ---------- HEADER ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  color: #fff;
+  padding: 1rem;
+  flex-wrap: wrap;
+  animation: fadeInDown 0.8s ease;
+}
+
+.header__logo {
   font-size: 1.5rem;
+  font-weight: bold;
 }
 
-nav ul {
+.nav__list {
   list-style: none;
   display: flex;
   gap: 1rem;
 }
-
-nav a {
-  color: white;
+.nav__link {
+  color: #fff;
   text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #007bff;
+  transition: width 0.3s ease;
+}
+.nav__link:hover {
+  color: #007bff;
+}
+.nav__link:hover::after {
+  width: 100%;
 }
 
-nav a:hover {
-  text-decoration: underline;
-}
-
-#hero {
+/* ---------- HERO ---------- */
+.hero {
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 3rem 1rem;
   background: #fff;
   border-radius: 10px;
-  margin: 1rem 0;
+  margin: 2rem 0;
+  padding: 3rem 1rem;
+  animation: fadeIn 1s ease;
 }
-
-#hero h2 {
+.hero__title {
   font-size: 2rem;
   margin-bottom: 1rem;
 }
-
-#hero button {
-  background: #007bff;
-  color: white;
-  border: none;
-  padding: 0.7rem 1.5rem;
-  margin-top: 1rem;
-  border-radius: 5px;
-  cursor: pointer;
+.hero__subtitle {
+  color: #555;
+  margin-bottom: 1.5rem;
 }
 
-#hero button:hover {
-  background: #0056b3;
+/* ---------- FEATURES ---------- */
+.features__title {
+  text-align: center;
+  margin-bottom: 2rem;
 }
-
-#features {
+.features__grid {
   display: grid;
   gap: 1rem;
   grid-template-columns: 1fr;
-  margin: 2rem 0;
 }
-
-#features h2 {
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-#features article {
-  background: white;
-  padding: 1rem;
+.feature-card {
+  background: #fff;
+  padding: 1.5rem;
   border-radius: 10px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
-footer {
+/* ---------- FOOTER ---------- */
+.footer {
   text-align: center;
   padding: 1rem;
   background: #222;
-  color: white;
+  color: #fff;
   border-radius: 10px;
 }
 
-/* Tablets and above */
+/* ---------- RESPONSIVE ---------- */
 @media (min-width: 600px) {
-  #features {
+  .features__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-
-/* Desktops and above */
 @media (min-width: 900px) {
-  #features {
+  .features__grid {
     grid-template-columns: repeat(3, 1fr);
   }
-
-  #hero {
-    flex-direction: row;
+  .hero {
     text-align: left;
+    flex-direction: row;
     justify-content: space-around;
   }
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
